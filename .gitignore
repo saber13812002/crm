@@ -20,3 +20,6 @@ yarn-error.log
 /.vscode
 /telegram_sqlite_ingestor/.sessions/
 /storage/telegram_archive.sqlite3
+**/__pycache__/
+*.py[cod]
+/telegram_sqlite_ingestor/src/*.egg-info/

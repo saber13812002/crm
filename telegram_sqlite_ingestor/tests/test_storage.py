@@ -102,6 +102,25 @@ class SQLiteStoreTest(unittest.TestCase):
                 "raw_json": "{}",
             },
         )
+        self.store.upsert_message(
+            {
+                "chat_id": 1001,
+                "message_id": 5005,
+                "topic_id": 3003,
+                "sender_user_id": 2002,
+                "sent_at": "2026-01-01T00:12:00+00:00",
+                "edited_at": None,
+                "text": "Deploy now?",
+                "is_reply": False,
+                "reply_to_message_id": None,
+                "views": 10,
+                "forwards": 0,
+                "is_question": True,
+                "has_media": True,
+                "media_kind": "poll",
+                "raw_json": "{}",
+            }
+        )
         self.store.upsert_poll(
             chat_id=1001,
             message_id=5005,
@@ -131,7 +150,7 @@ class SQLiteStoreTest(unittest.TestCase):
         self.assertEqual(self.store.table_count("chats"), 1)
         self.assertEqual(self.store.table_count("users"), 1)
         self.assertEqual(self.store.table_count("topics"), 1)
-        self.assertEqual(self.store.table_count("messages"), 1)
+        self.assertEqual(self.store.table_count("messages"), 2)
         self.assertEqual(self.store.table_count("message_links"), 1)
         self.assertEqual(self.store.table_count("media"), 1)
         self.assertEqual(self.store.table_count("polls"), 1)
