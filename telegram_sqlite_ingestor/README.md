@@ -24,7 +24,7 @@ python -m pip install -e ./telegram_sqlite_ingestor
 ## Run
 
 ```bash
-telegram-sqlite-sync \
+python3 -m telegram_sqlite_ingestor.cli \
   --api-id "$TG_API_ID" \
   --api-hash "$TG_API_HASH" \
   --phone "$TG_PHONE" \
@@ -39,7 +39,7 @@ Session is persisted at `telegram_sqlite_ingestor/.sessions/user.session`.
 Ingest only specific groups/forums:
 
 ```bash
-telegram-sqlite-sync ... \
+python3 -m telegram_sqlite_ingestor.cli ... \
   --chat "@my_group" \
   --chat "https://t.me/my_forum" \
   --chat "1234567890"
@@ -48,7 +48,7 @@ telegram-sqlite-sync ... \
 ### Smoke-test mode
 
 ```bash
-telegram-sqlite-sync ... --max-dialogs 3 --message-limit 100
+python3 -m telegram_sqlite_ingestor.cli ... --max-dialogs 3 --message-limit 100
 ```
 
 ## Data model
