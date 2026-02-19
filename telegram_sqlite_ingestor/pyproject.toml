@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telegram-sqlite-ingestor"
+version = "0.1.0"
+description = "Ingest Telegram group/forum content into SQLite."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "telethon",
+]
+
+[project.scripts]
+telegram-sqlite-sync = "telegram_sqlite_ingestor.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

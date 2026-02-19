@@ -18,3 +18,5 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+/telegram_sqlite_ingestor/.sessions/
+/storage/telegram_archive.sqlite3
